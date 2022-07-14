@@ -5,6 +5,14 @@ import { store } from './app/store';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './index.css';
+import {
+  BrowserRouter as Router,
+  Switch,
+  Route,
+  Routes
+} from "react-router-dom";
+import About from './Pages/About';
+import HomePage from './Pages/HomePage';
 
 const container = document.getElementById('root');
 const root = createRoot(container);
@@ -12,7 +20,12 @@ const root = createRoot(container);
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <App />
+      <Router>
+        <Routes>
+          <Route path='/' exact element={<HomePage/>}></Route>
+          <Route path='/about' exact element={<About/>}></Route>
+          </Routes>
+      </Router>      
     </Provider>
   </React.StrictMode>
 );
