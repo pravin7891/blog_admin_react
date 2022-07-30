@@ -3,7 +3,7 @@
 
     .bodyContainer{
         flex: 6;
-        width: 88%;
+        // width: 88%;
         .contentWrapper{
           padding: 20px;
           .pageHeader{
@@ -30,4 +30,34 @@
         
 
     }
+}
+.icon{
+  cursor: pointer;
+}
+@media screen and (max-width: 900px) {
+  .sidebar {
+    transition: margin-left .5s;
+    padding: 20px;
+
+    .top{
+      margin: 15px 0;
+    flex-direction: column;
+      .closeIcon{
+        display: flex! important;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    &.drawer{
+      height: 100%; /* 100% Full-height */
+      width: 210px; /* 0 width - change this with JavaScript */
+      position: fixed; /* Stay in place */
+      z-index: 9999; /* Stay on top */
+      top: 0; /* Stay at the top */
+      left: 0;
+      background: aliceblue;
+      overflow-x: hidden; /* Disable horizontal scroll */
+      transition: 0.5s;
+    }
+  }
 }

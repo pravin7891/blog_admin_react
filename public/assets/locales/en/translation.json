@@ -1,0 +1,28 @@
+{
+    "auth": {
+        "login": "Login to App",
+        "forgot_password": "Forgot PAsssword"
+    },
+    "sidebar": {
+        "users": "Users",
+        "products": "Products",
+        "profile": "Profile",
+        "logout": "Logout"
+    },
+    "form":{
+        "login": {
+            "fields": {
+                "email": "Email",
+                "password": "Password"
+            }
+        }
+    },
+    "dashboard": {
+        "header": "Dashboard"
+    },
+    "users": {
+        "manage": "Users Management",
+        "add": "Add User",
+        "edit": "Edit User"
+    }
+}

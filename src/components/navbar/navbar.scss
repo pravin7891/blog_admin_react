@@ -13,6 +13,14 @@
         align-items: center;
         justify-content: space-between;
 
+        .searchwrapper{
+            display: block;
+            display: flex;
+            gap: 15px;
+            
+            .nav-trigger{
+                display: none;
+            }
         .search{
             display: flex;
             align-items: center;
@@ -29,6 +37,7 @@
                 }
             }
         }
+    }
 
         .items{
             display: flex;
@@ -63,10 +72,25 @@
             }
         }
 
-        @media screen and (max-width: 768px) {
+        @media screen and (max-width: 900px) {
             .items{
                 flex-wrap: wrap;
             }
+            .searchwrapper{
+                display: block;
+                display: flex;
+                gap: 15px;
+                
+                .nav-trigger{
+                    display: block;
+                }
+                // input[type="checkbox"]{ display: none;}
+            }
         }
     }
+}
+
+#chk1:checked + .css-1hfro7v-MuiGrid-root {
+    display: block;
+    left: 60%;
 }

@@ -1,2 +1,2 @@
 
-export const baseUrl = 'https://reqres.in/api'
+export const baseUrl = process.env.REACT_APP_API_URL

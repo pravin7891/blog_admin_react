@@ -7,21 +7,37 @@ import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNone
 import ChatBubbleOutlineOutlinedIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
 import ListOutlinedIcon from "@mui/icons-material/ListOutlined";
 import "./navbar.scss";
+import { useSelector } from 'react-redux'
 import { DarkModeContext } from "../../context/darkModeContext";
+import { useTranslation } from "react-i18next";
+import { Select, MenuItem } from "@mui/material";
 
-const Navbar = () => {
+const Navbar = ({ setToggleDrawer }) => {
     const { dispatch } = useContext(DarkModeContext);
+    const { isAuthenticated } = useSelector(state => state.auth);
+    const { t, i18n } = useTranslation();
+    const setLanguage = (e) => {
+        i18n.changeLanguage(e.target.value)
+    }
     return (
         <div className="navbar">
             <div className="wrapper">
-                <div className="search">
-                    <input type="text" name="s" id="" placeholder="Search..." />
-                    <SearchOutlinedIcon />
+                <div className="searchwrapper">
+                    <div className="nav-trigger">
+                            <ListOutlinedIcon className="icon" onClick={() => setToggleDrawer() } />                        
+                    </div>
+                    <div className="search">                    
+                        <input type="text" name="s" id="" placeholder="Search..." />
+                        <SearchOutlinedIcon  />
+                    </div>
                 </div>
                 <div className="items">
                     <div className="item">
                         <LanguageOutlinedIcon className="icon" />
-                        English
+                        <Select onChange={setLanguage} className={'icon'} value={ i18n.language }>
+                            <MenuItem value={'en'} >Eng</MenuItem >
+                            <MenuItem value={'fr'}>Fr</MenuItem >
+                        </Select>
                     </div>
                     <div className="item">
                         <DarkModeOutlinedIcon className="icon" onClick={() => dispatch({ type: "TOGGLE"})} />
@@ -35,13 +51,15 @@ const Navbar = () => {
                     <div className="item">
                         <NotificationsNoneOutlinedIcon className="icon" />
                         <div className="counter">5</div>
-                    </div>
-                    <div className="item">
-                        <ListOutlinedIcon />
-                    </div>
-                    <div className="item">
-                        <img src="https://www.pexels.com/photo/man-in-white-and-gray-stripe-button-up-t-shirt-standing-beside-gray-concrete-wall-12793815/" alt="Avatar" srcset="" />
-                    </div>
+                    </div> 
+                    {
+                        isAuthenticated && (
+                        <div className="item">
+                            <img src="https://www.pexels.com/photo/man-in-white-and-gray-stripe-button-up-t-shirt-standing-beside-gray-concrete-wall-12793815/" alt="Avatar" srcSet="" />
+                        </div>
+                        )
+                    }             
+                    
                 </div>
             </div>
         </div>

@@ -1,4 +1,5 @@
 import {useContext} from "react";
+import { useDispatch } from 'react-redux';
 import "./sidebar.scss"
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
@@ -8,14 +9,29 @@ import InsertChartIcon from "@mui/icons-material/InsertChart";
 import SettingsApplicationsIcon from "@mui/icons-material/SettingsApplications";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DarkModeContext } from "../../context/darkModeContext";
+import { setIsAuthenticated } from "../../reducers/authReducer";
+import { toast } from "react-toastify";
+import CloseIcon from '@mui/icons-material/Close';
+import { useTranslation } from "react-i18next";
 
-function Sidebar() {
-    const { dispatch } = useContext(DarkModeContext);
+function Sidebar({isDrawer, setToggleDrawer }) {
+    const { dispatch: contextDispatch} = useContext(DarkModeContext);
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const exitToApp = () => {
+        dispatch(setIsAuthenticated({ isAuthenticated: false, access_token: '' }))
+        navigate("/login")
+        toast.success("Logged out Successfully.");
+    }
     return (
-        <div className="sidebar">
+        <div className={`${isDrawer ? 'sidebar drawer' : 'sidebar'}`}>
             <div className="top">
+                <div className="closeIcon">
+                    <CloseIcon className="icon" onClick={() => setToggleDrawer() } />
+                </div>
                 <Link to="/" style={{ textDecoration: "none" }} >
                     <span className="logo">ReactAdmin</span>
                 </Link>
@@ -23,26 +39,26 @@ function Sidebar() {
             <hr />
             <div className="center">
                 <ul>
-                    <Link to="/" style={{ textDecoration: "none" }} >
+                    <Link to="/usr/dashboard" style={{ textDecoration: "none" }} >
                     <li>
                         <DashboardIcon className="icon" />
-                        <span>Dashboard</span>
+                        <span>{ t('dashboard.header') }</span>
                     </li>
                     </Link>
                     <p className="title">MAIN</p>
-                    <Link to="/users" style={{ textDecoration: "none" }} >
+                    <Link to="/usr/users" style={{ textDecoration: "none" }} >
                         <li>
                             <PersonOutlineIcon className="icon" />
-                            <span>Users</span>
+                            <span>{ t('sidebar.users') }</span>
                         </li>
                     </Link>
-                    <Link to="/products" style={{ textDecoration: "none" }} >
+                    <Link to="/usr/products" style={{ textDecoration: "none" }} >
                         <li>
                             <StoreIcon className="icon" />
-                            <span>Products</span>
+                            <span>{ t('sidebar.products') }</span>
                         </li>
                     </Link>
-                    <Link to="/orders" style={{ textDecoration: "none" }} >
+                    <Link to="/usr/orders" style={{ textDecoration: "none" }} >
                         <li>
                             <CreditCardIcon className="icon" />
                             <span>Orders</span>
@@ -53,23 +69,25 @@ function Sidebar() {
                         <span>Stats</span>
                     </li>
                     <p className="title">USER</p>
-                    <li>
-                        <AccountCircleOutlinedIcon className="icon" />
-                        <span>Profile</span>
-                    </li>
+                    <Link to="/usr/profile" style={{ textDecoration: "none" }} >
+                        <li>
+                            <AccountCircleOutlinedIcon className="icon" />
+                            <span>Profile</span>
+                        </li>
+                    </Link>
                     <li>
                         <SettingsApplicationsIcon className="icon" />
                         <span>Settings</span>
                     </li>
-                    <li>
+                    <li onClick = {() => exitToApp() }>
                         <ExitToAppIcon className="icon" />
                         <span>Logout</span>
                     </li>                                        
                 </ul>
             </div>
             <div className="bottom">
-                <div className="colorOption" onClick={() => dispatch({ type: "LIGHT"})}></div>
-                <div className="colorOption" onClick={() => dispatch({ type: "DARK"})}></div>
+                <div className="colorOption" onClick={() => contextDispatch({ type: "LIGHT"})}></div>
+                <div className="colorOption" onClick={() => contextDispatch({ type: "DARK"})}></div>
             </div>
         </div>
     )

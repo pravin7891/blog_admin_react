@@ -21,7 +21,8 @@ export const getAll = async () => {
 
 export const getProfile = async () => {
     try {
-        const res = await API.get(`${baseUrl}/users/profile`,
+        console.log('API CALL BEFORE:')
+        const res = await API.get(`${baseUrl}/v1/users/profile`,
                                 {
                                     headers: {
                                         Accept: 'application/json',
@@ -31,8 +32,8 @@ export const getProfile = async () => {
                                 });
         return res.data;
         } catch (error) {
-            console.log(error.response)
-            return error.response.data;
+            console.log(error)
+            return error;
     }
 }
 
@@ -52,3 +53,6 @@ export const update = async (id, payload) => {
             return error.response.data;
     }
 }
+
+
+export const getUserProfile = async () => API.get(`${baseUrl}/v1/users/profile`);

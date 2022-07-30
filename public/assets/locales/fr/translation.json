@@ -1,0 +1,28 @@
+{
+    "auth": {
+        "login": "Connectez-vous à l'application",
+        "forgot_password": "Mot de passe oublié"
+    },
+    "sidebar": {
+        "users": "Utilisatrices",
+        "products": "des produits",
+        "profile": "profil",
+        "logout": "Se déconnecter"
+    },
+    "form":{
+        "login": {
+            "fields": {
+                "email": "E-mail",
+                "password": "le mot de passe"
+            }
+        }
+    },
+    "dashboard": {
+        "header": "Tableau de bord"
+    },
+    "users": {
+        "manage": "Gestion des utilisateurs",
+        "add": "Ajouter un utilisateur",
+        "edit": "Modifier l'utilisateur"
+    }
+}

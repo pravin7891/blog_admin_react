@@ -14,25 +14,41 @@ import List from './Pages/list/List';
 import View from './Pages/view/View';
 import New from './Pages/new/New';
 import Products from './Pages/products/Products';
-
+import { ToastContainer, Slide } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import PrivateRoute from "./app/PrivateRoute";
+import Profile from './Pages/profile/Profile';
 
 const App = () => {
 
     return (
         <>
         <Provider store={store}>
+          <ToastContainer position="top-center"
+            autoClose={3000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss={false}
+            draggable
+            pauseOnHover
+            transition={Slide}
+             />
           <BrowserRouter>
             <Routes>
-              <Route path='/' >
-                <Route index element={<Home/>}></Route>
-                <Route path='/login' element={<Login/>}></Route>
-                <Route path='/users' element={<PrivateRoute />}>
+            <Route path='/' element={<Home/>}></Route>
+            <Route path='/login' element={<Login/>}></Route>
+              <Route path='usr' element={<PrivateRoute />}>                
+                <Route path='dashboard' element={<Home/>}></Route>
+                <Route path='profile' element={<Profile/>}></Route>
+                {/* Private Routes */}
+                <Route path='users'>
                   <Route index element={<List />}></Route>
                   <Route path=':userId' element={<View />}></Route>
                   <Route path='new' element={<New />}></Route>
                 </Route>
-                <Route path='/products'>
+                <Route path='products'>
                   <Route index element={<Products />}></Route>
                   <Route path=':productId' element={<View />}></Route>
                   <Route path='new' element={<New />}></Route>
