@@ -14,7 +14,7 @@ export const loginUser = async (payload) => {
                                 });
             return res.data;
         } catch (error) {
-            console.log(error.response)
+            console.log('API CALL ERROR:',error)
             return error.response.data;
     }
 }

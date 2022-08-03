@@ -17,7 +17,8 @@ const Navbar = ({ setToggleDrawer }) => {
     const { isAuthenticated } = useSelector(state => state.auth);
     const { t, i18n } = useTranslation();
     const setLanguage = (e) => {
-        i18n.changeLanguage(e.target.value)
+        i18n.changeLanguage(e.target.value);
+        console.log('Language: ', i18n.language)
     }
     return (
         <div className="navbar">

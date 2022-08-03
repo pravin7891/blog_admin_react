@@ -49,31 +49,61 @@ export const authSlice = createSlice({
         return { ...state, loading: true }
       })
       .addCase(loginUserAction.fulfilled, (state, action) => {
-        console.log('Action fulfilled:', action.payload);
-        if([400,422,401,500,503].includes(action.payload.statusCode)){
+        const { payload } = action;        
+
+        if(payload === undefined){
           return {
             ...state,
             loading: false,
             isSuccess: false,
             access_token: '',
             isAuthenticated: false,
-            message: action.payload.message ?? ''
+            message: 'Unable to Process the request at this time. Try again later.'
+          }
+        }
+
+        console.log('Action fulfilled:', payload);
+        const errorCode = action.payload.statusCode ?? action.payload.status;
+        console.log('Action fulfilled EOROR CODE:', errorCode);
+
+        if([400,422,401,500,503].includes(errorCode)){
+          console.log('Action fulfilled Error:', payload);
+          return {
+            ...state,
+            loading: false,
+            isSuccess: false,
+            access_token: '',
+            isAuthenticated: false,
+            message: payload.message ?? ''
+          }
+        }
+        if(payload.code){
+         
+          if(payload.code === 'ECONNABORTED'){
+            return {
+              ...state,
+              loading: false,
+              isSuccess: false,
+              message: 'Request Timedout! Try after sometime.'
+            }
           }
         }
         //success block
+        console.log('Action fulfilled Success:', payload);
         return {
           ...state,
           loading: false,
           isSuccess: true,
-          access_token: action.payload.data.access_token ?? '',
-          isAuthenticated: action.payload.data.access_token ? true : false,
-          message: action.payload.message ?? ''
+          access_token: payload.data.access_token ?? '',
+          isAuthenticated: payload.data.access_token ? true : false,
+          message: payload.message ?? ''
         }
       })
       .addCase(loginUserAction.rejected, (state, action) => {
-        console.log('Action Rejected:', action.payload.data);
-        return { ...state, loading: false, message: action.payload.data.message ?? 'Something went wrong',
-             errors: { ...action.payload.data.errors } }
+        console.log('Action Rejected:', action);
+        return { ...state, loading: false, message: 'Something went wrong',
+             errors: { } 
+            }
       });
   },
 });

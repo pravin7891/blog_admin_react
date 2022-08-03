@@ -18,6 +18,7 @@ import { ToastContainer, Slide } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import PrivateRoute from "./app/PrivateRoute";
 import Profile from './Pages/profile/Profile';
+import Rbac from './Pages/rbac/Rbac';
 
 const App = () => {
 
@@ -37,7 +38,7 @@ const App = () => {
              />
           <BrowserRouter>
             <Routes>
-            <Route path='/' element={<Home/>}></Route>
+            <Route path='/' element={<Login/>}></Route>
             <Route path='/login' element={<Login/>}></Route>
               <Route path='usr' element={<PrivateRoute />}>                
                 <Route path='dashboard' element={<Home/>}></Route>
@@ -53,7 +54,10 @@ const App = () => {
                   <Route path=':productId' element={<View />}></Route>
                   <Route path='new' element={<New />}></Route>
                 </Route>
-              </Route>          
+              </Route>  
+              <Route path='/manageaccess' element={<PrivateRoute />}>
+                <Route index element={<Rbac />}></Route>
+              </Route>       
             </Routes>
           </BrowserRouter>     
         </Provider>

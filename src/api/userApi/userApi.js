@@ -14,7 +14,7 @@ export const getAll = async () => {
                                 });
         return res.data;
         } catch (error) {
-            console.log(error.response)
+            console.log(error)
             return error.response.data;
     }
 }
@@ -27,29 +27,27 @@ export const getProfile = async () => {
                                     headers: {
                                         Accept: 'application/json',
                                         "Content-Type": 'application/json',
-                                        // Authorization: token
+                                    }
+                                });
+        return res.data;
+        } catch (error) {
+            console.log('API CALL ERROR:',error)
+            return error.response.data;
+    }
+}
+
+export const updateProfile = async (payload) => {
+    try {
+        const res = await API.patch(`${baseUrl}/v1/users/profile`, JSON.stringify(payload),
+                                {
+                                    headers: {
+                                        Accept: 'application/json',
+                                        "Content-Type": 'application/json',
                                     }
                                 });
         return res.data;
         } catch (error) {
             console.log(error)
-            return error;
-    }
-}
-
-export const update = async (id, payload) => {
-    try {
-        const res = await API.get(`${baseUrl}/users/${id}`, JSON.stringify(payload),
-                                {
-                                    headers: {
-                                        Accept: 'application/json',
-                                        "Content-Type": 'application/json',
-                                        // Authorization: token
-                                    }
-                                });
-        return res.data;
-        } catch (error) {
-            console.log(error.response)
             return error.response.data;
     }
 }

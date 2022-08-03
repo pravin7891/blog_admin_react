@@ -24,5 +24,18 @@
         "manage": "Users Management",
         "add": "Add User",
         "edit": "Edit User"
+    },
+    "rbac":{
+        "manage": "Manage RBAC",
+        "role": {
+            "manage": "Manage Roles",
+            "add": "Add Role",
+            "edit": "Edit Role"
+        },
+        "permission": {
+            "manage": "Manage Permission",
+            "add": "Add Permission",
+            "edit": "Edit Permission"
+        }
     }
 }

@@ -1,5 +1,5 @@
 import {useContext} from "react";
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import "./sidebar.scss"
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 
 function Sidebar({isDrawer, setToggleDrawer }) {
     const { dispatch: contextDispatch} = useContext(DarkModeContext);
+    const userData = useSelector(state => state.user);
     const { t } = useTranslation();
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -82,7 +83,21 @@ function Sidebar({isDrawer, setToggleDrawer }) {
                     <li onClick = {() => exitToApp() }>
                         <ExitToAppIcon className="icon" />
                         <span>Logout</span>
-                    </li>                                        
+                    </li>
+                    {
+                        userData.user.roles && userData.user.roles[0].name === 'Admin' && (
+                            <>
+                            <p className="title">ACCESS CONTROL</p>
+                            <Link to="/manageaccess" style={{ textDecoration: "none" }} >
+                                <li>
+                                    <AccountCircleOutlinedIcon className="icon" />
+                                    <span>Manage Permissions</span>
+                                </li>
+                            </Link>   
+                            </>
+                        )
+                    }
+                                                                           
                 </ul>
             </div>
             <div className="bottom">

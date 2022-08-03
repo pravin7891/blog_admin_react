@@ -37,13 +37,13 @@ i18n
   });
 
 root.render(
-  <React.StrictMode>
+  <>
     <ThemeProvider theme={theme}>
     <DarkModeContextProvider>
       <App />
     </DarkModeContextProvider>
     </ThemeProvider>
-  </React.StrictMode>
+  </>
 );
 
 // If you want to start measuring performance in your app, pass a function
