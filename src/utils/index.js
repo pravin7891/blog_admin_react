@@ -1,5 +1,6 @@
+import * as lodash from 'lodash';
 
-
-export const getAuthToken = () => {
-    return '';
+const utils = {
+    _: lodash
 }
+export default utils;

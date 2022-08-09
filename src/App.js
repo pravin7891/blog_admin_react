@@ -19,6 +19,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import PrivateRoute from "./app/PrivateRoute";
 import Profile from './Pages/profile/Profile';
 import Rbac from './Pages/rbac/Rbac';
+import NewPermission from './Pages/rbac/NewPermission';
 
 const App = () => {
 
@@ -57,7 +58,10 @@ const App = () => {
               </Route>  
               <Route path='/manageaccess' element={<PrivateRoute />}>
                 <Route index element={<Rbac />}></Route>
-              </Route>       
+              </Route>   
+              <Route path='/permissions' element={<PrivateRoute />}>
+                <Route path='addnew' index element={<NewPermission />}></Route>
+              </Route>    
             </Routes>
           </BrowserRouter>     
         </Provider>

@@ -19,7 +19,6 @@ export const getPermissionsAction = createAsyncThunk(
   async () => {
     // const response = await useApi(apis.getUserProfile());
       const response = await apis.getPermissions();
-      console.log('API CALL AFTER:')
       return response;
     // The value we return becomes the `fulfilled` action payload
   }
@@ -29,21 +28,25 @@ export const getRolesAction = createAsyncThunk(
   async () => {
     // const response = await useApi(apis.getUserProfile());
       const response = await apis.getRoles();
-      console.log('getRoles API CALL AFTER:')
       return response;
-    // The value we return becomes the `fulfilled` action payload
   }
 );
-
+export const updatePermissionsAction = createAsyncThunk(
+  'rbac/updatePermissions',
+  async (payload) => {
+      const response = await apis.updatePermissions(payload);
+      return response;
+  }
+);
 export const rbacSlice = createSlice({
   name: 'rbac',
   initialState,
   // The `reducers` field lets us define reducers and generate associated actions
   reducers: {
-    setReload: (state, action) => {
+    resetState: (state, action) => {
       return {
         ...state,
-        reload: false
+        message: '',
       }
     }      
   },
@@ -53,7 +56,7 @@ export const rbacSlice = createSlice({
     builder
       .addCase(getRolesAction.pending, (state) => {
         console.log('Action Pending ======:',);
-        return { ...state }
+        return { ...state, loading: true }
       })
       .addCase(getRolesAction.fulfilled, (state, action) => {
         console.log('Action fulfilled:=====', action);
@@ -63,13 +66,12 @@ export const rbacSlice = createSlice({
             ...state,
             loading: false,
             isSuccess: false,
-            message: action.payload.message
           }
         }
         return {
           ...state,
           loading: false,
-          isSuccess: false,
+          isSuccess: true,
           roles: [ ...action.payload.data ]
         }
       })
@@ -78,12 +80,41 @@ export const rbacSlice = createSlice({
         return { ...state, loading: false, message: 'Something went wrong',
              errors: { } }
       });
+    //getPermissionsAction cases
     builder
       .addCase(getPermissionsAction.pending, (state) => {
         console.log('Action Pending ======:',);
         return { ...state }
       })
       .addCase(getPermissionsAction.fulfilled, (state, action) => {
+        console.log('Action fulfilled:=====', action);
+        const errorCode = action.payload.statusCode ?? action.payload.status
+        if(![200,201].includes(errorCode)){
+          return {
+            ...state,
+            loading: false,
+            isSuccess: false,
+          }
+        }
+        return {
+          ...state,
+          loading: false,
+          isSuccess: true,
+          permissions: [ ...action.payload.data ],
+        }
+      })
+      .addCase(getPermissionsAction.rejected, (state, action) => {
+        //console.log('Action Rejected:', action);
+        return { ...state, loading: false, message: 'Something went wrong',
+             errors: { } }
+      });
+    //updatePermissionsAction cases
+    builder
+      .addCase(updatePermissionsAction.pending, (state) => {
+        console.log('Action Pending ======:',);
+        return { ...state, loading: true }
+      })
+      .addCase(updatePermissionsAction.fulfilled, (state, action) => {
         console.log('Action fulfilled:=====', action);
         const errorCode = action.payload.statusCode ?? action.payload.status
         if([400,422,401,500,503].includes(errorCode)){
@@ -97,18 +128,18 @@ export const rbacSlice = createSlice({
         return {
           ...state,
           loading: false,
-          isSuccess: false,
-          permissions: [ ...action.payload.data ],
+          isSuccess: true,
+          message: "Updated successfully!"
         }
       })
-      .addCase(getPermissionsAction.rejected, (state, action) => {
+      .addCase(updatePermissionsAction.rejected, (state, action) => {
         //console.log('Action Rejected:', action);
         return { ...state, loading: false, message: 'Something went wrong',
              errors: { } }
-      })
+      });
   },
 });
 
-export const { setReload } = rbacSlice.actions;
+export const { resetState } = rbacSlice.actions;
 
 export default rbacSlice.reducer;

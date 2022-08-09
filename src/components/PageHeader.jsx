@@ -5,10 +5,10 @@ function PageHeader({ header, link, linkText = "Add New"}) {
     return (
         <>
             <div className="pageHeader">
-                { header }
+                <h1>{ header }</h1>
                 {
                     link && (
-                        <Link to="/users/new" className="link">
+                        <Link to={link} className="link btn-primary">
                             { linkText }
                         </Link>
                     )

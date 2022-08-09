@@ -36,3 +36,19 @@ export const getPermissions = async () => {
             return error.response.data;
     }
 }
+export const updatePermissions = async (payload) => {
+    try {
+        const res = await API.post(`${baseUrl}/v1/rbac/assignpermissions`, JSON.stringify(payload),
+                                {
+                                    headers: {
+                                        Accept: 'application/json',
+                                        "Content-Type": 'application/json',
+                                        // Authorization: token
+                                    }
+                                });
+        return res.data;
+        } catch (error) {
+            console.log(error)
+            return error.response.data;
+    }
+}
