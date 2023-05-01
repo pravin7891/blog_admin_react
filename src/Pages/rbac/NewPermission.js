@@ -6,7 +6,7 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 
 const NewPermission = () => {
-    const [newPermission, setNewPermission] = useState({ formData: { email: '', password: ''}, formErrors: {}});
+    const [newPermission, setNewPermission] = useState({ formData: { operation: '', entity: '', description: ''}, formErrors: {}});
     const { formData, formErrors } = newPermission;
 
     const onSubmit = (e) => {
@@ -25,7 +25,7 @@ const NewPermission = () => {
     return (
         <Layout>
             <PageHeader header="Add New Permission" />
-            <p>
+            <div>
             <Box
                     component="form"
                     sx={{
@@ -36,14 +36,27 @@ const NewPermission = () => {
                     onSubmit={onSubmit}
                     >
                     <div className="formInput">
-                    <TextField id="name" type="text" value={ formData.name }  name="name" onChange={onChange} label="Name" variant="standard" helperText={ showFieldError('name') } error={ formErrors.hasOwnProperty('name') } />                        
+                        <select name="operation" id="operation" onChange={onChange}>
+                            <option value="manage" selected="selected">Manage</option>
+                            <option value="create">Create</option>
+                            <option value="read">Read</option>
+                            <option value="update">Update</option>
+                            <option value="delete">Delete</option>
+                        </select>
+                        <select name="entity" id="entity" onChange={onChange}>
+                            <option value="rbac">Rbac</option>
+                            <option value="blogs">Blogs</option>
+                            <option value="products">Products</option>
+                            <option value="users">Users</option>
+                        </select>
+
                     </div>
                     <div className="formInput">
                     <TextField id="description" type="text" value={ formData.description }  name="description" onChange={onChange} label="description" variant="standard" helperText={ showFieldError('description') } error={ formErrors.hasOwnProperty('description') } />                        
                     </div>
                     <Button color="primary" variant="contained" type="submit" >Add New</Button>
                 </Box>
-            </p>
+            </div>
         </Layout>
     )
 }

@@ -20,10 +20,13 @@ API.interceptors.request.use(
 
 API.interceptors.response.use(
   (data) => {  
-    console.error('AXIOS Interceptor Onfulfill: ', data);
+    console.info('AXIOS Interceptor Onfulfill: ', data);
     return data; },
   (error) => {
-    console.error('AXIOS Interceptor error: ', error);
+    console.error('AXIOS Interceptor error: ', error.response.status);
+        if(error.response.status === 401){ 
+          console.log('INSDE axois erro 401');
+          window.location.href = '/login';}
         return Promise.reject(error);
   }
 )

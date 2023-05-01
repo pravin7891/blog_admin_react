@@ -18,6 +18,7 @@ const Rbac = () => {
         perms[element.name] = [ ...result];
     });
     const [rolePermissions, setPermissions] = useState({ ...perms });
+    const [permissionUpdatePayload, setPermissionUpdatePayload] = useState({ permissions: []});
     useEffect(() => {
        dispatch(getRolesAction());
        dispatch(getPermissionsAction())
@@ -52,16 +53,31 @@ const Rbac = () => {
             ...rolePermissions,
             [role]: [...perms]
         });
+        console.log('updated Permissions: ', rolePermissions);
+        
+        setPermissionUpdatePayload(permissionUpdatePayload);
     }
 
     const onSubmit = (e) => {
         e.preventDefault();
-        let payload = {permissions: []}
-        for (const roleIndex in rolePermissions) {
-            
-            payload.permissions.push({ role: roleIndex, permissions: rolePermissions[roleIndex]});
+        for (const key in rolePermissions) {
+            if (Object.hasOwnProperty.call(rolePermissions, key)) {
+                const element = rolePermissions[key];
+                //console.log('element', key, element);
+                let updateObj = { role: key}
+                updateObj.permissions = [ ...element ];
+                if(updateObj.permissions.length > 0){
+                    permissionUpdatePayload.permissions.push(updateObj);
+                }
+            }
         }
-        dispatch(updatePermissionsAction(payload));
+        console.log('payload', permissionUpdatePayload);
+        // let payload = {permissions: []}
+        // for (const roleIndex in rolePermissions) {
+            
+        //     payload.permissions.push({ role: roleIndex, permissions: rolePermissions[roleIndex]});
+        // }
+        dispatch(updatePermissionsAction(permissionUpdatePayload));
     }
 
     return (

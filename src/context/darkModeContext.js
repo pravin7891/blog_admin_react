@@ -2,7 +2,7 @@ import { createContext, useReducer } from "react"
 import DarkModeReducer from "../reducers/darkModeReducer";
 
 const INITIAL_STATE = {
-    darkMode: true
+    darkMode: false
 }
 
 

@@ -54,3 +54,19 @@ export const updateProfile = async (payload) => {
 
 
 export const getUserProfile = async () => API.get(`${baseUrl}/v1/users/profile`);
+
+export const logout = async () => {
+    try {
+        const res = await API.post(`${baseUrl}/v1/users/logout`,
+                                {
+                                    headers: {
+                                        Accept: 'application/json',
+                                        "Content-Type": 'application/json',
+                                    }
+                                });
+        return res.data;
+        } catch (error) {
+            console.log(error)
+            return error.response.data;
+    }
+}

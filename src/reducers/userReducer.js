@@ -35,7 +35,16 @@ export const updateProfileAction = createAsyncThunk(
     // The value we return becomes the `fulfilled` action payload
   }
 );
-
+export const logoutAction = createAsyncThunk(
+  'user/logout',
+  async (payload) => {
+    // const response = await useApi(apis.getUserProfile());
+      const response = await apis.logout(payload);
+      console.log('logout API CALL AFTER:')
+      return response;
+    // The value we return becomes the `fulfilled` action payload
+  }
+);
 export const userSlice = createSlice({
   name: 'user',
   initialState,
